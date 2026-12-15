@@ -16,10 +16,8 @@ var [filter_result,filter] = useState([])
 useEffect(()=>{
   async function p(){
 var p2 = await fetch('https://fakestoreapi.com/products')
-var p3 = await p2.json()
-    
-    b(p3)
-  
+var p3 = await p2.json()    
+    b(p3)  
   }
   p()
   },[])
@@ -28,15 +26,11 @@ var p3 = await p2.json()
    //Search 
 useEffect(()=>{
   async function p2(){
-
 var p = a.filter((v) => {
     return v.title.toLowerCase().includes(props.Search.toLowerCase())
   })
-
   filter(p)  
-
-    console.log(p)
-    
+    console.log(p)   
   }
   p2()
   },[props.Search,a])
@@ -58,7 +52,7 @@ var p = a.filter((v) => {
             <>
           
            <div id="api2" key={v.id} onClick={()=>{
-               navigate('/products', {state:v})
+               navigate(`/products/${v.id}`)
             }}>
            <img src={v.image}/>
             <div className="Name">Name:{v.title}.</div>
